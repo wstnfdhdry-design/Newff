@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reclutamiento - ClanKingLuxe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .text-box {
+            background: rgba(0, 20, 0, 0.85);
+            border: 2px solid #39ff14;
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            max-width: 600px;
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.6);
+        }
+
+        .main-title {
+            color: #adff2f;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.4;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(173, 255, 47, 0.8);
+        }
+
+        @keyframes breathingNeon {
+            0% {
+                border-color: rgba(57, 255, 20, 0.3);
+                box-shadow: 0 0 10px rgba(57, 255, 20, 0.2), inset 0 0 10px rgba(57, 255, 20, 0.1);
+            }
+            50% {
+                border-color: rgba(57, 255, 20, 1);
+                box-shadow: 0 0 35px rgba(57, 255, 20, 1), inset 0 0 20px rgba(57, 255, 20, 0.6);
+            }
+            100% {
+                border-color: rgba(57, 255, 20, 0.3);
+                box-shadow: 0 0 10px rgba(57, 255, 20, 0.2), inset 0 0 10px rgba(57, 255, 20, 0.1);
+            }
+        }
+
+        .clan-btn {
+            position: relative;
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            border: 2px solid #39ff14;
+            border-radius: 14px;
+            padding: 16px 30px;
+            text-align: center;
+            cursor: pointer;
+            animation: breathingNeon 2.5s ease-in-out infinite;
+            transition: transform 0.3s ease;
+            outline: none;
+            overflow: hidden;
+            width: 280px;
+            max-width: 90%;
+            margin-bottom: 20px;
+        }
+
+        .clan-btn:hover {
+            transform: scale(1.03);
+        }
+
+        .clan-title {
+            color: #39ff14;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(57, 255, 20, 0.9);
+            margin-bottom: 4px;
+        }
+
+        .clan-id {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+            opacity: 0.95;
+        }
+
+        .loading-bar-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .loading-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #39ff14, #adff2f);
+            box-shadow: 0 0 15px #39ff14;
+            transition: width 1s linear;
+        }
+
+        .leader-box {
+            background: rgba(20, 0, 0, 0.85);
+            border: 2px solid #ff0000;
+            border-radius: 12px;
+            padding: 15px 30px;
+            margin-top: 10px;
+            max-width: 450px;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+        }
+
+        .leader-info {
+            color: #39ff14;
+            font-size: 16px;
+            font-weight: bold;
+            text-shadow: 0 0 12px #39ff14, 0 0 25px #39ff14;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .status-text {
+            margin-top: 15px;
+            color: #39ff14;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            min-height: 20px;
+            text-shadow: 0 0 12px #39ff14;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <div class="container">
+        <div class="text-box">
+            <h1 class="main-title">RECLUTANDO POSTULANTES ACTIVOS PARA MI CLAN REGIÓN SUDAMERICA</h1>
+        </div>
+        
+        <button class="clan-btn" id="clanButton" onclick="iniciarCarga()">
+            <div class="clan-title">ClanKingLuxe</div>
+            <div class="clan-id">ID CLAN 66334902</div>
+            <div class="loading-bar-container" id="barContainer">
+                <div class="loading-bar" id="progressBar"></div>
+            </div>
+        </button>
+
+        <div class="leader-box">
+            <div class="leader-info">
+                <p>NOMBRE DEL LÍDER: Lionkingofficial</p>
+                <p>ID DEL LÍDER: 634692950</p>
+            </div>
+        </div>
+        
+        <div class="status-text" id="statusText"></div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particleCount = 28;
+        const maxDistance = 140;
+        let particles = [];
+
+        function initNetworkParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    radius: 3.6
+                });
+            }
+        }
+
+        initNetworkParticles();
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initNetworkParticles();
+        });
+
+        function animateNetwork() {
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.shadowBlur = 25;
+            ctx.shadowColor = '#39ff14';
+
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.fillStyle = '#39ff14';
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dx = p.x - p2.x;
+                    let dy = p.y - p2.y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < maxDistance) {
+                        let alpha = (1 - (dist / maxDistance)) * 1.2;
+                        ctx.strokeStyle = `rgba(57, 255, 20, ${alpha})`;
+                        ctx.lineWidth = 2.2;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateNetwork);
+        }
+
+        animateNetwork();
+
+        let enProceso = false;
+        function iniciarCarga() {
+            if (enProceso) return;
+            enProceso = true;
+            const barContainer = document.getElementById('barContainer');
+            const progressBar = document.getElementById('progressBar');
+            const statusText = document.getElementById('statusText');
+
+            barContainer.style.display = 'block';
+            statusText.textContent = 'CONECTANDO...';
+
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 10);
+
+            setTimeout(() => {
+                window.location.href = 'https://ffshare.garena.com/?region=US&lang=es&action=locate_clan&clan_id=66334902&version=OB54';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
